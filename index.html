@@ -3,680 +3,612 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Danial Elyassirad — Physician & Medical AI Researcher</title>
+<title>Danial Elyassirad, MD | Trustworthy AI for Medical Imaging</title>
+<meta name="description" content="Danial Elyassirad, MD: physician-researcher working on trustworthy AI and uncertainty quantification (conformal prediction) for medical imaging.">
+<meta property="og:title" content="Danial Elyassirad, MD">
+<meta property="og:description" content="Physician-researcher building uncertainty-aware, trustworthy AI for medical imaging.">
+<meta property="og:image" content="https://danialelyassirad.github.io/images/Danial.JPG">
+<meta property="og:url" content="https://danialelyassirad.github.io/">
+<meta name="theme-color" content="#F3F6F8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Danial Elyassirad",
+  "honorificSuffix": "MD",
+  "jobTitle": "Physician-Researcher",
+  "alumniOf": "Mashhad University of Medical Sciences",
+  "knowsAbout": ["Trustworthy AI", "Uncertainty quantification", "Conformal prediction", "Medical imaging", "Neuroradiology"],
+  "url": "https://danialelyassirad.github.io/",
+  "sameAs": [
+    "https://scholar.google.com/citations?user=RzDOvMwAAAAJ",
+    "https://www.linkedin.com/in/danial-elyassirad-6aa625245",
+    "https://orcid.org/0000-0002-9552-4979",
+    "https://github.com/DanialElyassirad"
+  ]
+}
+</script>
 <style>
   :root{
-    --paper: #FFFFFF;
-    --paper-warm: #FFF1E0;
-    --paper-card: #FFFFFF;
-    --ink: #1F1E1A;
-    --muted: #6E6A5E;
-    --accent: #00C2A8;
-    --accent-deep: #00A693;
-    --accent-soft: #D6FBF3;
-    --warm: #FF6F3C;
-    --warm-soft: #FFE3D1;
-    --line: #EDEAE0;
-    --serif: 'Source Serif 4', Georgia, serif;
-    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-    --radius: 14px;
+    --bg:#F3F6F8;          /* light-box grey */
+    --surface:#FFFFFF;
+    --ink:#132230;         /* deep slate */
+    --muted:#566777;
+    --line:#D8E0E6;
+    --set:#1D5E8C;         /* prediction-set blue */
+    --set-soft:#E2EEF6;
+    --signal:#B7790B;      /* threshold amber, used for awards + the q-hat line */
+    --signal-soft:#FBF0D9;
+    --serif:'Literata', Georgia, 'Times New Roman', serif;
+    --sans:'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0E151B; --surface:#152029; --ink:#E3EAEF; --muted:#9AAAB7; --line:#26343F;
+      --set:#7DB7E0; --set-soft:#1B3242; --signal:#E2B04F; --signal-soft:#3A2F17;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0E151B; --surface:#152029; --ink:#E3EAEF; --muted:#9AAAB7; --line:#26343F;
+    --set:#7DB7E0; --set-soft:#1B3242; --signal:#E2B04F; --signal-soft:#3A2F17;
+  }
+
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none !important;} }
   body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:16px;
-    line-height:1.65;
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:16.5px; line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s ease, color .15s ease;}
-  a:hover{border-bottom-color:var(--accent-deep);}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  a{color:var(--set); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:color-mix(in srgb, var(--set) 35%, transparent);}
+  a:hover{text-decoration-color:var(--set);}
+  :focus-visible{outline:2px solid var(--set); outline-offset:3px; border-radius:3px;}
+  strong{font-weight:600;}
 
-  .wrap{max-width:780px;margin:0 auto;padding:0 28px;}
-
-  .bracket{font-family:var(--mono);color:var(--accent-deep);}
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:12.5px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--accent-deep);
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    margin-bottom:14px;
-    background:var(--accent-soft);
-    padding:5px 12px;
-    border-radius:999px;
-  }
-  .eyebrow::before{content:"[";}
-  .eyebrow::after{content:"]";}
-
-  /* ---------- header / nav ---------- */
-  header{
-    border-bottom:1px solid var(--line);
-    padding:18px 0;
-    position:sticky;
-    top:0;
-    background:rgba(255,253,248,0.92);
-    backdrop-filter:saturate(140%) blur(8px);
-    z-index:10;
-  }
-  .nav-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
-  .nav-name{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--ink);}
-  nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
-  nav a{color:var(--muted);font-size:13px;font-family:var(--mono);border-bottom:none;}
-  nav a:hover{color:var(--accent-deep);}
-
-  /* ---------- hero ---------- */
-  .hero{padding:60px 0 44px;text-align:center;}
-  .photo-frame{
-    width:148px;height:148px;
-    margin:0 auto 26px;
-    border-radius:50%;
-    border:3px dashed var(--accent);
-    background:var(--accent-soft);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-    animation:rise .6s ease both;
-  }
-  .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;}
-  .photo-frame .placeholder-text{
-    font-family:var(--mono);
-    font-size:11.5px;
-    color:var(--accent-deep);
-    text-align:center;
-    line-height:1.5;
-    padding:0 16px;
-  }
-  .hero h1{
-    font-family:var(--serif);
-    font-weight:700;
-    font-size:40px;
-    line-height:1.15;
-    margin:0 0 10px;
-    animation:rise .6s .06s ease both;
-  }
-  .hero .role{
-    font-size:18px;
-    color:var(--muted);
-    margin:0 auto 28px;
-    max-width:520px;
-    animation:rise .6s .12s ease both;
-  }
-  .hero .role strong{color:var(--ink);font-weight:600;}
-
-  @keyframes rise{
-    from{opacity:0;transform:translateY(10px);}
-    to{opacity:1;transform:translateY(0);}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .hero h1, .hero .role, .photo-frame{animation:none;}
+  .layout{
+    max-width:1180px; margin:0 auto; padding:0 32px;
+    display:grid; grid-template-columns:300px minmax(0,1fr); gap:72px;
   }
 
-  .contact-row{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:10px;
-    font-family:var(--mono);
-    font-size:13px;
+  /* ---------- sidebar ---------- */
+  aside{
+    position:sticky; top:0; align-self:start;
+    height:100vh; overflow-y:auto; padding:48px 0 32px;
+    display:flex; flex-direction:column; gap:22px;
   }
-  .contact-row a{
-    color:var(--ink);
-    border:1px solid var(--line);
-    background:var(--paper-card);
-    padding:7px 14px;
-    border-radius:999px;
-    border-bottom:1px solid var(--line);
+  .portrait{
+    width:132px; height:132px; border-radius:50%; overflow:hidden;
+    box-shadow:0 0 0 4px var(--surface), 0 0 0 5px var(--line);
   }
-  .contact-row a:hover{color:var(--accent-deep);border-color:var(--accent);background:var(--accent-soft);}
+  .portrait img{width:100%; height:100%; object-fit:cover; display:block;}
+  .who h1{
+    font-family:var(--serif); font-weight:600; font-size:30px; line-height:1.15;
+    margin:0 0 8px; letter-spacing:-0.01em;
+  }
+  .who p{margin:0; color:var(--muted); font-size:15px; line-height:1.5;}
+  .links{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14.5px;}
+  .cv-btn{
+    display:inline-flex; align-items:center; gap:8px; align-self:flex-start;
+    background:var(--set); color:var(--bg); text-decoration:none;
+    font-weight:600; font-size:14.5px; padding:9px 16px; border-radius:8px;
+  }
+  .cv-btn:hover{background:color-mix(in srgb, var(--set) 85%, var(--ink));}
+  .cv-btn svg{width:16px; height:16px;}
+  aside nav ul{list-style:none; margin:0; padding:0; border-left:1px solid var(--line);}
+  aside nav a{
+    display:block; padding:4px 0 4px 14px; margin-left:-1px; border-left:2px solid transparent;
+    color:var(--muted); text-decoration:none; font-size:14.5px;
+  }
+  aside nav a:hover{color:var(--ink);}
+  aside nav a.active{color:var(--ink); border-left-color:var(--set); font-weight:500;}
+  .theme-toggle{
+    align-self:flex-start; background:none; border:1px solid var(--line); color:var(--muted);
+    font:inherit; font-size:13.5px; padding:5px 12px; border-radius:6px; cursor:pointer; margin-top:auto;
+  }
+  .theme-toggle:hover{color:var(--ink); border-color:var(--muted);}
 
-  /* ---------- sections ---------- */
-  section{padding:46px 0;}
-  h2{
-    font-family:var(--serif);
-    font-weight:700;
-    font-size:24px;
-    margin:0 0 18px;
-  }
-  p{margin:0 0 14px;color:var(--ink);}
-  .lede{color:var(--muted);font-size:16px;max-width:640px;}
+  /* ---------- main ---------- */
+  main{padding:56px 0 80px; min-width:0;}
+  section{padding:0 0 56px; scroll-margin-top:24px;}
+  section + section{border-top:1px solid var(--line); padding-top:44px;}
+  h2{font-family:var(--serif); font-weight:600; font-size:25px; line-height:1.25; margin:0 0 20px; letter-spacing:-0.005em;}
+  h3{font-size:16.5px; font-weight:600; margin:0 0 4px; line-height:1.4;}
+  p{margin:0 0 14px; max-width:68ch;}
+  .lede{font-family:var(--serif); font-size:21px; line-height:1.5; max-width:34em; margin-bottom:20px;}
+  .muted{color:var(--muted);}
 
-  /* about */
-  .uq-callout{
-    display:flex;
-    align-items:flex-start;
-    gap:16px;
-    background:var(--paper-warm);
-    border-radius:var(--radius);
-    padding:18px 20px;
-    margin-top:18px;
+  /* ---------- conformal widget (the one bold element) ---------- */
+  .cp{
+    margin:28px 0 0; background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:24px 26px 22px;
   }
-  .uq-callout svg{flex-shrink:0;width:120px;height:46px;margin-top:4px;}
-  .uq-callout p{margin:0;color:var(--ink);font-size:15px;}
+  .cp-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:16px;}
+  .cp-head h3{font-family:var(--serif); font-size:18px; font-weight:600;}
+  .cp-head span{font-size:13.5px; color:var(--muted);}
+  .cp-rows{display:grid; gap:8px; position:relative;}
+  .cp-row{display:grid; grid-template-columns:220px 1fr 48px; align-items:center; gap:14px; font-size:14.5px;}
+  .cp-row .lab{display:flex; align-items:center; gap:8px; transition:color .2s;}
+  .cp-row .lab::before{
+    content:""; width:10px; height:10px; border-radius:2px; border:1.5px solid var(--line); flex-shrink:0;
+    transition:background .2s, border-color .2s;
+  }
+  .cp-row.in .lab{color:var(--ink); font-weight:600;}
+  .cp-row.in .lab::before{background:var(--set); border-color:var(--set);}
+  .cp-row:not(.in) .lab{color:var(--muted);}
+  .bar{height:14px; background:var(--bg); border-radius:3px; overflow:hidden;}
+  .bar i{display:block; height:100%; border-radius:3px; background:color-mix(in srgb, var(--muted) 40%, transparent); transition:background .2s;}
+  .cp-row.in .bar i{background:var(--set);}
+  .cp-row .p{font-variant-numeric:tabular-nums; text-align:right; color:var(--muted); font-size:14px;}
+  .cp-controls{display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; margin-top:20px; font-size:14.5px;}
+  .cp-controls output{font-variant-numeric:tabular-nums; font-weight:600; min-width:3.2em; text-align:right;}
+  input[type=range]{width:100%; accent-color:var(--signal);}
+  .cp-result{
+    margin-top:16px; padding:12px 14px; border-radius:8px; background:var(--set-soft); font-size:15px;
+  }
+  .cp-result b{font-weight:600;}
+  .cp-note{font-size:13px; color:var(--muted); margin:12px 0 0;}
 
-  /* publications */
-  .pub-group{margin-bottom:26px;}
-  .pub-group:last-child{margin-bottom:0;}
-  .pub-group h3{
-    font-family:var(--sans);
-    font-weight:600;
-    font-size:13.5px;
-    color:var(--accent-deep);
-    text-transform:uppercase;
-    letter-spacing:.05em;
-    margin:0 0 12px;
+  /* ---------- featured (first-author UQ) ---------- */
+  .featured{display:grid; gap:14px;}
+  .paper{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 20px;
   }
-  .pub{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    margin-bottom:10px;
-    display:grid;
-    grid-template-columns:54px 1fr;
-    gap:14px;
-    transition:border-color .15s ease, transform .15s ease;
+  .paper h3 a{color:var(--ink); text-decoration-color:var(--line);}
+  .paper h3 a:hover{text-decoration-color:var(--set);}
+  .paper .venue{font-size:14.5px; color:var(--muted); margin:0 0 8px;}
+  .paper p{font-size:15px; margin:0;}
+  .award-chip{
+    display:inline-block; margin-top:10px; font-size:13.5px; font-weight:600;
+    color:var(--signal); background:var(--signal-soft); padding:3px 10px; border-radius:5px;
   }
-  .pub:hover{border-color:var(--accent);transform:translateY(-1px);}
-  .pub .year{font-family:var(--mono);font-size:13px;color:var(--accent-deep);padding-top:2px;}
-  .pub .title{font-weight:600;line-height:1.45;}
-  .pub .meta{font-size:13.5px;color:var(--muted);margin-top:4px;}
-  .pub .venue{font-style:italic;}
+  .paper-links{margin-top:10px; font-size:14px; display:flex; gap:14px; flex-wrap:wrap;}
 
-  /* honors — full text */
-  .award{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-left:4px solid var(--warm);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    margin-bottom:10px;
-  }
-  .award .year{
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--warm);
-    text-transform:uppercase;
-    letter-spacing:.04em;
-    margin-bottom:6px;
-    display:block;
-  }
-  .award p{margin:0;font-size:15px;}
+  /* ---------- CV-style dated lists ---------- */
+  .dl{display:grid; grid-template-columns:92px minmax(0,1fr); column-gap:20px; row-gap:16px; margin:0;}
+  .dl dt{font-variant-numeric:tabular-nums; color:var(--muted); font-size:14.5px; padding-top:1px;}
+  .dl dd{margin:0;}
+  .dl dd p{margin:2px 0 0; font-size:15px; color:var(--muted);}
+  .dl dd.win strong:first-child{color:var(--ink);}
+  .prize{color:var(--signal); font-weight:600; white-space:nowrap;}
 
-  /* research experience */
-  .research-block{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:18px 20px;
-    margin-bottom:14px;
-  }
-  .research-block h4{
-    font-family:var(--sans);
-    font-weight:600;
-    font-size:15px;
-    margin:0 0 10px;
-    color:var(--ink);
-  }
-  .research-block ul{
-    margin:0;
-    padding-left:20px;
-  }
-  .research-block li{
-    margin-bottom:8px;
-    font-size:14.5px;
-    color:var(--ink);
-  }
-  .research-block li:last-child{margin-bottom:0;}
-  .research-block li strong{color:var(--accent-deep);font-weight:600;}
+  .bullets{margin:0; padding-left:20px;}
+  .bullets li{margin-bottom:10px;}
+  .bullets li::marker{color:var(--set);}
 
-  /* education / teaching */
-  .entry{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    margin-bottom:10px;
-    display:grid;
-    grid-template-columns:130px 1fr;
-    gap:16px;
+  /* ---------- publications ---------- */
+  .pub-tools{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px;}
+  .pub-tools button{
+    font:inherit; font-size:14px; cursor:pointer; padding:5px 12px; border-radius:6px;
+    background:var(--surface); color:var(--muted); border:1px solid var(--line);
   }
-  .entry .when{font-family:var(--mono);font-size:13px;color:var(--accent-deep);}
-  .entry .what strong{font-weight:600;}
-  .entry .what .where{color:var(--muted);font-size:14px;}
-
-  /* skills */
-  .skills-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
+  .pub-tools button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  ol.pubs{margin:0; padding:0; list-style:none; counter-reset:pub;}
+  ol.pubs li{
+    display:grid; grid-template-columns:36px minmax(0,1fr); gap:10px;
+    padding:12px 0; border-bottom:1px solid var(--line); font-size:15px; line-height:1.55;
   }
-  .skill-block{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:16px 18px;
-  }
-  .skill-block h3{
-    font-size:13px;
-    font-family:var(--sans);
-    font-weight:600;
-    text-transform:uppercase;
-    letter-spacing:.05em;
-    color:var(--accent-deep);
-    margin:0 0 10px;
-  }
-  .tag-row{display:flex;flex-wrap:wrap;gap:7px;}
-  .tag{
-    font-family:var(--mono);
-    font-size:12px;
-    padding:4px 10px;
-    border:1px solid var(--line);
-    border-radius:999px;
-    color:var(--ink);
-    background:var(--paper-warm);
+  ol.pubs li:last-child{border-bottom:none;}
+  ol.pubs li::before{counter-increment:pub; content:counter(pub) "."; color:var(--muted); font-variant-numeric:tabular-nums; text-align:right;}
+  ol.pubs li[hidden]{display:none;}
+  .pubs .t{font-weight:600; color:var(--ink);}
+  .pubs .a{color:var(--muted);}
+  .pubs .a b{color:var(--ink); font-weight:600;}
+  .pubs .j{font-style:italic;}
+  .uq-tag{
+    font-size:12.5px; font-weight:600; color:var(--set); background:var(--set-soft);
+    padding:1px 7px; border-radius:4px; margin-left:4px; white-space:nowrap;
   }
 
-  /* references */
-  .ref-card{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    margin-bottom:10px;
+  /* ---------- skills + refs ---------- */
+  .skills{display:grid; grid-template-columns:170px minmax(0,1fr); gap:10px 20px; margin:0;}
+  .skills dt{font-weight:600; font-size:15px;}
+  .skills dd{margin:0; color:var(--muted); font-size:15px;}
+  .refs{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:14px;}
+  .ref{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px; font-size:14.5px;}
+  .ref h3{font-size:15.5px;}
+  .ref{display:flex; flex-direction:column;}
+  .ref p{color:var(--muted); margin:0 0 12px; font-size:14px;}
+  .ref-links{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto;}
+  .ref-links a{
+    font-size:13.5px; font-weight:500; text-decoration:none; color:var(--set);
+    background:var(--set-soft); padding:4px 10px; border-radius:6px;
   }
-  .ref-card .ref-name{font-weight:600;font-size:15px;}
-  .ref-card .ref-role{color:var(--muted);font-size:14px;margin-top:3px;}
-  .ref-card .ref-email{font-family:var(--mono);font-size:13px;margin-top:6px;}
+  .ref-links a:hover{background:var(--set); color:var(--surface);}
 
-  footer{
-    padding:36px 0 60px;
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--muted);
-    text-align:center;
+  footer{border-top:1px solid var(--line); padding-top:24px; color:var(--muted); font-size:14px;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .layout{grid-template-columns:1fr; gap:0; padding:0 20px;}
+    aside{position:static; height:auto; overflow:visible; padding:36px 0 8px; gap:18px;}
+    aside nav, .theme-toggle{display:none;}
+    .who h1{font-size:28px;}
+    main{padding-top:28px;}
   }
-  footer a{color:var(--muted);border-bottom:1px solid var(--line);}
-  footer a:hover{color:var(--accent-deep);border-bottom-color:var(--accent-deep);}
-
-  @media (max-width:640px){
-    nav ul{gap:12px;justify-content:center;width:100%;}
-    .nav-row{justify-content:center;text-align:center;}
-    .hero h1{font-size:30px;}
-    .pub, .entry{grid-template-columns:1fr;}
-    .pub .year, .entry .when{margin-bottom:2px;}
-    .skills-grid{grid-template-columns:1fr;}
-    .uq-callout{flex-direction:column;}
+  @media (max-width:600px){
+    body{font-size:16px;}
+    .lede{font-size:19px;}
+    .cp{padding:18px 16px;}
+    .cp-row{grid-template-columns:1fr 44px; row-gap:4px;}
+    .cp-row .lab{grid-column:1 / -1;}
+    .cp-controls{grid-template-columns:1fr auto;}
+    .cp-controls label{grid-column:1 / -1;}
+    .dl{grid-template-columns:1fr; row-gap:4px;}
+    .dl dd{margin-bottom:14px;}
+    .skills{grid-template-columns:1fr; gap:2px;}
+    .skills dd{margin-bottom:12px;}
+    ol.pubs li{grid-template-columns:28px minmax(0,1fr);}
   }
 </style>
 </head>
 <body>
+<div class="layout">
 
-<header>
-  <div class="wrap nav-row">
-    <div class="nav-name">Danial&nbsp;Elyassirad</div>
-    <nav>
-      <ul>
-        <li><a href="#about">👋 About</a></li>
-        <li><a href="#research-exp">🔬 Research</a></li>
-        <li><a href="#publications">📚 Publications</a></li>
-        <li><a href="#honors">🏆 Honors</a></li>
-        <li><a href="#education">🎓 Education</a></li>
-        <li><a href="#skills">🛠️ Skills</a></li>
-        <li><a href="#references">✉️ References</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <section class="hero">
-    <div class="photo-frame">
-      <img src="images/Danial.JPG" alt="Danial Elyassirad">
-    </div>
+<aside>
+  <div class="portrait"><img src="images/Danial.JPG" alt="Portrait of Danial Elyassirad"></div>
+  <div class="who">
     <h1>Danial Elyassirad, MD</h1>
-    <p class="role">🩺 Physician &amp; medical AI researcher building uncertainty-aware deep learning for radiology</p>
+    <p>Physician-researcher building trustworthy, uncertainty-aware AI for medical imaging. MD, Mashhad University of Medical Sciences.</p>
+  </div>
+  <div class="links">
+    <a href="mailto:elyassirad1380@gmail.com">Email</a>
+    <a href="https://scholar.google.com/citations?user=RzDOvMwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+    <a href="https://www.linkedin.com/in/danial-elyassirad-6aa625245" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://orcid.org/0000-0002-9552-4979" target="_blank" rel="noopener">ORCID</a>
+    <a href="https://github.com/DanialElyassirad" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <a class="cv-btn" href="files/Danial_Elyassirad_CV.pdf" download>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
+    Download CV (PDF)
+  </a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#focus">Research focus</a></li>
+      <li><a href="#selected">Selected work</a></li>
+      <li><a href="#honors">Honors &amp; awards</a></li>
+      <li><a href="#experience">Research experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#talks">Presentations</a></li>
+      <li><a href="#teaching">Teaching &amp; leadership</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+  </nav>
+  <button class="theme-toggle" type="button" id="themeToggle">Switch to dark</button>
+</aside>
 
-    <div class="contact-row">
-      <a href="mailto:elyassirad1380@gmail.com">📧 Email</a>
-      <a href="https://scholar.google.com/citations?user=RzDOvMwAAAAJ" target="_blank" rel="noopener">🎓 Google Scholar</a>
-      <a href="https://linkedin.com/in/danial-elyassirad-6aa625245" target="_blank" rel="noopener">🔗 LinkedIn</a>
-    </div>
+<main>
+
+  <section id="focus">
+    <h2>Trustworthy AI for medical imaging</h2>
+    <p class="lede">A model that is confidently wrong is a clinical risk. I build medical imaging AI that knows when it isn't sure, and says so with a statistical guarantee.</p>
+    <p>I'm a physician and medical AI researcher specializing in uncertainty quantification. My work gives deep learning models the ability not just to predict, but to recognize and communicate when a prediction isn't confident enough, attaching calibrated uncertainty estimates to the model's final output. I mostly use <strong>conformal prediction</strong>, which turns any trained model's scores into prediction sets or intervals with guaranteed coverage, and I've applied it to glioma segmentation, molecular classification, image registration and vision-language radiology report drafting. Two of these projects have won international awards (SIIM 2026, ASFNR 2025).</p>
+
+    <figure class="cp" aria-labelledby="cp-title">
+      <div class="cp-head">
+        <h3 id="cp-title">What a conformal prediction set looks like</h3>
+        <span>Illustrative glioma MRI case</span>
+      </div>
+      <div class="cp-rows" id="cpRows"></div>
+      <div class="cp-controls">
+        <label for="cov">Required coverage (1 − α)</label>
+        <input type="range" id="cov" min="50" max="99" step="1" value="90">
+        <output for="cov" id="covOut">90%</output>
+      </div>
+      <div class="cp-result" id="cpResult" aria-live="polite"></div>
+      <p class="cp-note">Instead of one label, the model returns the set of labels needed to reach the requested coverage. A small set means a confident case; a large one flags the case for a closer human read. Scores here are made up for illustration.</p>
+    </figure>
   </section>
 
-  <section id="about">
-    <div class="eyebrow">about</div>
-    <h2>👋 Medical Imaging, Deep Learning &amp; Uncertainty Quantification</h2>
-    <p class="lede">I recently completed my MD at Mashhad University of Medical Sciences, where my research grew into a focus on uncertainty quantification in medical imaging AI. I use conformal prediction and related methods to build deep learning models — for radiology report generation, brain tumor segmentation, glioma molecular profiling, and image registration — that know when to flag their own low-confidence predictions instead of failing silently. My broader interest is in making AI-assisted radiology tools something clinicians can actually trust and rely on.</p>
-    <div class="uq-callout">
-      <svg viewBox="0 0 120 46" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="23" cy="23" r="18" fill="none" stroke="#00C2A8" stroke-width="2.5" stroke-dasharray="4 3"/>
-        <circle cx="23" cy="23" r="6" fill="#00C2A8"/>
-        <path d="M50 23 H72" stroke="#FF6F3C" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M66 17 L72 23 L66 29" fill="none" stroke="#FF6F3C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="84" y="10" width="26" height="26" rx="6" fill="none" stroke="#00A693" stroke-width="2.5"/>
-        <path d="M91 23 L96 28 L104 17" fill="none" stroke="#00A693" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <p>Core idea: don't just predict — quantify <strong>how confident</strong> the model should be, and surface that uncertainty to clinicians in a statistically valid way.</p>
+  <section id="selected">
+    <h2>Selected work on uncertainty quantification</h2>
+    <div class="featured">
+      <article class="paper">
+        <h3><a href="https://link.springer.com/article/10.1007/s10278-026-02179-5" target="_blank" rel="noopener">CONRep: Uncertainty-aware vision-language report drafting using conformal prediction</a></h3>
+        <p class="venue">First author · Journal of Imaging Informatics in Medicine, 2026</p>
+        <p>Adds conformal guarantees to vision-language radiology report generation, so the drafted report marks findings the model can't support with enough confidence.</p>
+        <span class="award-chip">SIIM 2026 Helen and Paul Chang Foundation New Investigator Award</span>
+      </article>
+      <article class="paper">
+        <h3><a href="https://www.ajnr.org/content/early/2025/11/26/ajnr.A8914" target="_blank" rel="noopener">CONSeg: Voxelwise uncertainty quantification for glioma segmentation using conformal prediction</a></h3>
+        <p class="venue">First author · American Journal of Neuroradiology, 2025</p>
+        <p>Voxel-level conformal uncertainty for brain tumor segmentation on MRI, highlighting regions where the segmentation shouldn't be trusted without review.</p>
+        <span class="award-chip">ASFNR 2025 John L. Ulmer Award</span>
+      </article>
+      <article class="paper">
+        <h3><a href="https://link.springer.com/article/10.1007/s10278-025-01580-w" target="_blank" rel="noopener">Predicting IDH mutation in glioma patients using deep learning algorithms with conformal prediction</a></h3>
+        <p class="venue">First author · Journal of Imaging Informatics in Medicine, 2026</p>
+        <p>Conformal prediction sets for MRI-based IDH mutation classification, improving the reliability of noninvasive molecular profiling.</p>
+      </article>
+      <article class="paper">
+        <h3>CONReg: Uncertainty-aware medical image registration using conformal prediction</h3>
+        <p class="venue">Co-author · Journal of Imaging Informatics in Medicine, 2026</p>
+        <p>Uncertainty-aware deep registration for brain MRI and lung CT that identifies anatomically ambiguous or misaligned regions.</p>
+      </article>
+      <article class="paper">
+        <h3><a href="https://arxiv.org/abs/2609.23241" target="_blank" rel="noopener">UQMIA: An open, hands-on tutorial on uncertainty quantification in medical imaging analysis</a></h3>
+        <p class="venue">Co-author · arXiv, 2026</p>
+        <p>An open teaching resource on UQ methods for medical imaging, with a large language model-based assessment of the educational content.</p>
+        <div class="paper-links"><a href="https://uncertainty-quantification-medical-imaging.streamlit.app/" target="_blank" rel="noopener">Try the interactive tutorial</a></div>
+      </article>
+      <article class="paper">
+        <h3><a href="https://www.ajnr.org/content/early/2026/04/24/ajnr.A9363.abstract" target="_blank" rel="noopener">NeuroAIHub: An AI-driven framework for automated curation and discovery of neuroradiology datasets</a></h3>
+        <p class="venue">Co-founder and lead · American Journal of Neuroradiology, 2026</p>
+        <p>An open-source registry that helps researchers find and assess neuroradiology datasets.</p>
+        <div class="paper-links">
+          <a href="https://neuroai.streamlit.app/" target="_blank" rel="noopener">Web app</a>
+          <a href="https://github.com/NeuroAIHub-Registry/NeuroAIHub" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://drive.google.com/file/d/1nG2cF6pN9CP4lofSQuYMhFwRZCHMdxeM/view" target="_blank" rel="noopener">Demo video</a>
+        </div>
+      </article>
     </div>
-  </section>
-
-  <section id="research-exp">
-    <div class="eyebrow">research experience</div>
-    <h2>🔬 Research Experience</h2>
-
-    <div class="research-block">
-      <h4>Quantifying Uncertainty in Deep Learning for Medical Imaging</h4>
-      <ul>
-        <li><strong>Uncertainty-Aware Radiology Report Generation:</strong> Designed vision-language model pipelines for automated radiology report generation that incorporate uncertainty estimation, enabling the model to flag low-confidence findings and improve clinical trustworthiness.</li>
-        <li><strong>Uncertainty-Aware Brain Tumor Segmentation:</strong> Developed deep learning-based MRI segmentation models that explicitly quantify predictive uncertainty, enabling identification of tumor regions with low model confidence.</li>
-        <li><strong>Uncertainty-Aware IDH Classification in Gliomas:</strong> Applied conformal prediction frameworks to quantify uncertainty in IDH mutation predictions from brain MRI, improving decision reliability and calibration in molecular classification tasks.</li>
-        <li><strong>Uncertainty-Aware Brain MRI and Lung CT Image Registration:</strong> Developed deep learning-based multimodal image registration methods with integrated uncertainty modeling, allowing identification of anatomically ambiguous or misaligned regions.</li>
-      </ul>
-    </div>
-
-    <div class="research-block">
-      <h4>AI &amp; Radiogenomics for Neuro-Imaging</h4>
-      <ul>
-        <li><strong>Predicting Glioma Molecular Profiles from Brain MRI:</strong> Designed deep learning models to noninvasively predict key molecular markers in glioma patients, including IDH mutation status, 1p/19q co-deletion, and MGMT promoter methylation.</li>
-        <li><strong>Semi-Supervised Learning for IDH Classification:</strong> Implemented semi-supervised learning frameworks leveraging heterogeneous datasets with limited labels, demonstrating improved robustness versus fully supervised approaches.</li>
-        <li><strong>Comparative Analysis of Deep Learning Architectures:</strong> Conducted a systematic comparison of 2D and 3D ResNet-based models for IDH and MGMT status prediction, evaluating trade-offs in performance, complexity, and generalizability.</li>
-      </ul>
-    </div>
-
-    <div class="research-block">
-      <h4>Systematic Reviews &amp; Meta-Analyses</h4>
-      <ul>
-        <li><strong>Hematoma Expansion Prediction:</strong> Developed and evaluated CT-based deep learning models to predict hematoma expansion in intracerebral hemorrhage, supporting early risk stratification.</li>
-        <li><strong>1p/19q Co-Deletion (Deep Learning &amp; Radiomics):</strong> Designed deep learning and radiomics-based frameworks using multiparametric brain MRI to noninvasively predict 1p/19q co-deletion status in glioma patients.</li>
-        <li><strong>Flow-Diverting Stent Monotherapy:</strong> Investigated the clinical efficacy and safety of flow-diverting stent monotherapy for intracranial blood blister-like aneurysms.</li>
-        <li><strong>COVID-19 &amp; Female Sexual Function:</strong> Conducted a clinical study assessing psychosocial and physiological effects of COVID-19 infection on female sexual health outcomes.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="publications">
-    <div class="eyebrow">selected publications</div>
-    <h2>📚 Publications</h2>
-
-    <div class="pub-group">
-      <h3>Conformal prediction &amp; uncertainty quantification</h3>
-
-      <div class="pub">
-        <div class="year">2026</div>
-        <div>
-          <div class="title">CONRep: Uncertainty-Aware Vision-Language Report Drafting Using Conformal Prediction</div>
-          <div class="meta"><span class="venue">arXiv</span> · <strong>Elyassirad D</strong>, Gheiji B, Vatanparast M, Ahmadzadeh AM, Agah SA, Moassefi M, Tavakoli M, Faghani S</div>
-        </div>
-      </div>
-
-      <div class="pub">
-        <div class="year">2026</div>
-        <div>
-          <div class="title">CONReg: Uncertainty-Aware Medical Image Registration Using Conformal Prediction</div>
-          <div class="meta"><span class="venue">Journal of Imaging Informatics in Medicine</span> · Gheiji B, <strong>Elyassirad D</strong>, Vatanparast M, Ahmadzadeh AM, Faghani S, Tavakoli M</div>
-        </div>
-      </div>
-
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">CONSeg: Voxelwise Uncertainty Quantification for Glioma Segmentation Using Conformal Prediction</div>
-          <div class="meta"><span class="venue">American Journal of Neuroradiology</span> · <strong>Elyassirad D</strong>, Gheiji B, Vatanparast M, Ahmadzadeh AM, Faghani S</div>
-        </div>
-      </div>
-
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">Predicting IDH Mutation in Glioma Patients Using Deep Learning Algorithms with Conformal Prediction</div>
-          <div class="meta"><span class="venue">Journal of Imaging Informatics in Medicine</span> · <strong>Elyassirad D</strong>, Gheiji B, Vatanparast M, Ahmadzadeh AM, Masoudi M, Gholami M, Moassefi M, Faghani S</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-group">
-      <h3>Neuroradiology data science &amp; AI infrastructure</h3>
-      <div class="pub">
-        <div class="year">2026</div>
-        <div>
-          <div class="title">NeuroAIHub: An AI-Driven Framework for Automated Curation and Discovery of Neuroradiology Datasets</div>
-          <div class="meta"><span class="venue">American Journal of Neuroradiology</span> · Gheiji B, Moradi S, Vatanparast M, Shokrani S, Bagherzadeh MA, <strong>Elyassirad D</strong>, Akinmuleya OI, Goodarzi S, Heidari-Foroozan M, Moassefi M, Rudie JD</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-group">
-      <h3>Glioma radiogenomics &amp; explainable AI</h3>
-      <div class="pub">
-        <div class="year">2026</div>
-        <div>
-          <div class="title">Comparative Analysis of 2D and 3D ResNet Architectures for IDH and MGMT Mutation Detection in Glioma Patients</div>
-          <div class="meta"><span class="venue">arXiv</span> · <strong>Elyassirad D</strong>, Gheiji B, Vatanparast M, Ahmadzadeh AM, Kamandi N, Soleimanian A, Salehi S, Faghani S</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2026</div>
-        <div>
-          <div class="title">Radiomics and Deep Learning Models for Predicting Glioma p53 Status: A Diagnostic Accuracy Systematic Review and Meta-Analysis of MRI Studies</div>
-          <div class="meta"><span class="venue">Clinical Imaging</span> · Ahmadzadeh AM, Ashoobi MA, Lomer NB, Vatanparast M, Gheiji B, <strong>Elyassirad D</strong>, Faghani S</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">MRI-Derived Deep Learning Models for Predicting 1p/19q Codeletion Status in Glioma Patients: A Systematic Review and Meta-Analysis</div>
-          <div class="meta"><span class="venue">Neuroradiology</span> · Ahmadzadeh AM, Broomand Lomer N, Ashoobi MA, <strong>Elyassirad D</strong>, Gheiji B, Vatanparast M, Rostami A, Abouei Mehrizi MA, Tabari A, Bathla G, Faghani S</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">Improving Radiomics-Based IDH1 Prediction in Glioma Patients Using Semi-Supervised Machine Learning Models</div>
-          <div class="meta"><span class="venue">BMC Medical Imaging</span> · Ahmadzadeh AM, Jafarnezhad A, <strong>Elyassirad D</strong>, Vatanparast M, Gheiji B, Faghani S</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-group">
-      <h3>Neurotrauma &amp; cerebrovascular imaging AI</h3>
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">Predicting Epidural Hematoma Expansion in Traumatic Brain Injury: A Machine Learning Approach</div>
-          <div class="meta"><span class="venue">The Neuroradiology Journal</span> · Hasanpour M, <strong>Elyassirad D</strong>, Gheiji B, Vatanparast M, Keykhosravi E, Shafiei M, Daneshkhah S, Fayyazi A, Faghani S</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2025</div>
-        <div>
-          <div class="title">Application of Deep Learning for Predicting Hematoma Expansion in Intracerebral Hemorrhage Using CT Scans: A Systematic Review and Meta-Analysis</div>
-          <div class="meta"><span class="venue">La Radiologia Medica</span> · Ahmadzadeh AM, Ashoobi MA, Broomand Lomer N, <strong>Elyassirad D</strong>, Gheiji B, Vatanparast M, Bathla G, Tu L</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2024</div>
-        <div>
-          <div class="title">Functional Outcome and Mortality Predictors in Patients with Cerebral Ischemic Infarction after Decompressive Craniectomy: Cross-Sectional Study</div>
-          <div class="meta"><span class="venue">World Neurosurgery</span> · Rostami A, <strong>Elyassirad D</strong>, Vatanparast M, Mehrizi MA, Hasanpour M, Rezaee H, Haghir A, Keykhosravi E</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2024</div>
-        <div>
-          <div class="title">Flow Diverting Stent Monotherapy as the Best Choice in the Treatment of Intracranial Blood Blister-Like Aneurysms: A Systematic Review</div>
-          <div class="meta"><span class="venue">Neurosurgical Review</span> · Ghorbani M, Keykhosravi E, Vatanparast M, <strong>Elyassirad D</strong>, Kakhki FT, Gheiji B, Golchin N, Zamani Z, Lafta G, Hasanpour M</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2024</div>
-        <div>
-          <div class="title">Traumatic Middle Meningeal Artery Aneurysm: A Case Report</div>
-          <div class="meta"><span class="venue">Neurochirurgie</span> · Ghorbani M, Keykhosravi E, Vatanparast M, <strong>Elyassirad D</strong>, Golchin N, Mirsardoo H, Hasanpour M</div>
-        </div>
-      </div>
-      <div class="pub">
-        <div class="year">2024</div>
-        <div>
-          <div class="title">Pseudoaneurysm Formation after Placement of a FRED Flow Diverter Stent in a Patient with Iatrogenic ICA Injury During Transsphenoidal Surgery: A Case Report</div>
-          <div class="meta"><span class="venue">Neuro-Chirurgie</span> · Hasanpour M, Golchin N, Mirsardoo H, Alagha A, <strong>Elyassirad D</strong>, Keykhosravi E</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub-group">
-      <h3>Other clinical research</h3>
-      <div class="pub">
-        <div class="year">2022</div>
-        <div>
-          <div class="title">The Impact of COVID-19 on Female Sexual Function: A Systematic Review and Meta-Analysis</div>
-          <div class="meta"><span class="venue">Journal of Sex &amp; Marital Therapy</span> · Dashti S, Bolghanabadi N, Ghavami V, <strong>Elyassirad D</strong>, Bahri N, Kermani F, Fathi Najafi T</div>
-        </div>
-      </div>
-    </div>
-
-    <p style="margin-top:24px;"><a href="https://scholar.google.com/citations?user=RzDOvMwAAAAJ" target="_blank" rel="noopener">→ full list on Google Scholar</a></p>
   </section>
 
   <section id="honors">
-    <div class="eyebrow">honors and awards</div>
-    <h2>🏆 Honors</h2>
+    <h2>Honors and awards</h2>
+    <dl class="dl">
+      <dt>2026</dt>
+      <dd class="win"><strong>SIIM Helen and Paul Chang Foundation New Investigator Award</strong> (USA) for CONRep</dd>
+      <dt>2025</dt>
+      <dd class="win"><strong>John L. Ulmer Award, ASFNR</strong> (USA) for CONSeg</dd>
+      <dt>2025</dt>
+      <dd><strong>Rank 3</strong> among presented abstracts, Sharif AIH Congress</dd>
+      <dt>2024</dt>
+      <dd><strong>Rank 1</strong>, best student idea in the final round of the Artificial Intelligence in Medical Sciences Idea Challenge</dd>
+      <dt>2024</dt>
+      <dd><strong>Rank 1</strong> among student presentations, Annual Congress of the Iranian Medical Council</dd>
+      <dt>2023</dt>
+      <dd><strong>Patent certificate</strong> for mother and fetus health monitoring</dd>
+      <dt>2019–2026</dt>
+      <dd>Member of the university's <strong>Talented Students Program</strong></dd>
+      <dt>2018</dt>
+      <dd><strong>National Elites Foundation of Iran</strong><p>National body for identifying and supporting exceptional talent</p></dd>
+      <dt>2018</dt>
+      <dd><strong>Silver medal</strong>, National Student Biology Olympiad</dd>
+    </dl>
+  </section>
 
-    <div class="award">
-      <span class="year">2026</span>
-      <p>Winner of the 2026 <strong>SIIM Helen and Paul Chang Foundation New Investigator Award</strong> (USA) for work on CONRep: Uncertainty-Aware Vision-Language Report Drafting Using Conformal Prediction — <strong>$1250 prize</strong>.</p>
+  <section id="experience">
+    <h2>Research experience</h2>
+    <ul class="bullets">
+      <li>Led or co-led <strong>10+ published research projects</strong> in AI for medical imaging since 2024.</li>
+      <li>First author of <strong>3 peer-reviewed papers on uncertainty-aware AI</strong> in medical imaging: IDH conformal prediction and CONRep in the <em>Journal of Imaging Informatics in Medicine</em> (Q1), and CONSeg in the <em>American Journal of Neuroradiology</em> (Q1).</li>
+      <li><strong>Built an interactive tutorial</strong> on <a href="https://uncertainty-quantification-medical-imaging.streamlit.app/" target="_blank" rel="noopener">uncertainty quantification in medical imaging</a>, published as UQMIA.</li>
+      <li><strong>Co-founded and lead NeuroAIHub</strong>, an open-source, AI-driven registry for neuroradiology dataset discovery, published in the <em>American Journal of Neuroradiology</em>.</li>
+      <li><strong>Peer reviewer</strong> for <em>npj Precision Oncology</em> (Q1), <em>Scientific Reports</em> (Q1), <em>BMC Medical Imaging</em> (Q1), <em>Frontiers in Medicine</em> (Q1) and <em>Discover Oncology</em> (Q2).</li>
+    </ul>
+    <h3 style="margin-top:26px;">Grants</h3>
+    <dl class="dl" style="margin-top:10px;">
+      <dt>2024</dt>
+      <dd><strong>Principal investigator</strong>, "The Comparison of the Efficacy of Two Assistant Tools, ChatGPT-4 and UpToDate, in the Management of Complicated Cases"<p>Peer-reviewed and approved by the MUMS Research Council; funded by the Vice Chancellery for Research</p></dd>
+    </dl>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="pub-tools" role="group" aria-label="Filter publications">
+      <button type="button" data-filter="all" aria-pressed="true">All (19)</button>
+      <button type="button" data-filter="uq" aria-pressed="false">Uncertainty quantification</button>
+      <button type="button" data-filter="first" aria-pressed="false">First author</button>
     </div>
-    <div class="award">
-      <span class="year">2025</span>
-      <p>Winner of the 2025 <strong>John L. Ulmer Award at ASFNR</strong> (USA, Canada) for work on CONSeg: Voxelwise Uncertainty Quantification for Glioma Segmentation Using Conformal Prediction — <strong>$1000 prize</strong>.</p>
-    </div>
-    <div class="award">
-      <span class="year">2025</span>
-      <p><strong>Rank 1</strong> among the best student ideas in the final round of the "Artificial Intelligence in Medical Sciences Idea Challenge."</p>
-    </div>
-    <div class="award">
-      <span class="year">2025</span>
-      <p><strong>Rank 1</strong> among presented abstracts at the Sharif AIH Congress.</p>
-    </div>
-    <div class="award">
-      <span class="year">2025</span>
-      <p><strong>Rank 1</strong> among presented abstracts at the Urmia 24th Annual Congress of Medical Sciences Students of Iran.</p>
-    </div>
-    <div class="award">
-      <span class="year">2023</span>
-      <p><strong>Patent Certificate</strong> for Mother and Fetus Health Monitoring.</p>
-    </div>
-    <div class="award">
-      <span class="year">2018</span>
-      <p><strong>Silver Medalist</strong>, National Student Biology Olympiad.</p>
-    </div>
+    <ol class="pubs" id="pubList">
+      <li data-tags="uq first"><div><span class="a"><b>Elyassirad D</b>, Gheiji B, Vatanparast M, Ahmadzadeh AM, Agah SA, Moassefi M, Tavakoli M, Faghani S.</span> <a class="t" href="https://link.springer.com/article/10.1007/s10278-026-02179-5" target="_blank" rel="noopener">CONRep: uncertainty-aware vision-language report drafting using conformal prediction.</a> <span class="j">J Imaging Inform Med.</span> 2026. <span class="uq-tag">UQ</span></div></li>
+      <li data-tags="uq first"><div><span class="a"><b>Elyassirad D</b>, Gheiji B, Vatanparast M, Ahmadzadeh AM, Masoudi M, Gholami M, Moassefi M, Faghani S.</span> <a class="t" href="https://link.springer.com/article/10.1007/s10278-025-01580-w" target="_blank" rel="noopener">Predicting IDH mutation in glioma patients using deep learning algorithms with conformal prediction.</a> <span class="j">J Imaging Inform Med.</span> 2026. <span class="uq-tag">UQ</span></div></li>
+      <li data-tags="uq"><div><span class="a">Gheiji B, <b>Elyassirad D</b>, Vatanparast M, Ahmadzadeh AM, Faghani S, Tavakoli M.</span> <span class="t">CONReg: uncertainty-aware medical image registration using conformal prediction.</span> <span class="j">J Imaging Inform Med.</span> 2026. <span class="uq-tag">UQ</span></div></li>
+      <li data-tags="uq"><div><span class="a">Gheiji B, <b>Elyassirad D</b>, et al.</span> <a class="t" href="https://arxiv.org/abs/2609.23241" target="_blank" rel="noopener">UQMIA: an open, hands-on tutorial on uncertainty quantification in medical imaging analysis with large language model-based assessment of educational content.</a> <span class="j">arXiv.</span> 2026. <span class="uq-tag">UQ</span></div></li>
+      <li data-tags="uq first"><div><span class="a"><b>Elyassirad D</b>, Gheiji B, Vatanparast M, Ahmadzadeh AM, Faghani S.</span> <a class="t" href="https://www.ajnr.org/content/early/2025/11/26/ajnr.A8914" target="_blank" rel="noopener">CONSeg: voxelwise uncertainty quantification for glioma segmentation using conformal prediction.</a> <span class="j">AJNR Am J Neuroradiol.</span> 2025. <span class="uq-tag">UQ</span></div></li>
+      <li data-tags="first"><div><span class="a"><b>Elyassirad D</b>, Gheiji B, Vatanparast M, Ahmadzadeh AM, Kamandi N, Soleimanian A, Salehi S, Faghani S.</span> <span class="t">Comparative analysis of 2D and 3D ResNet architectures for IDH and MGMT mutation detection in glioma patients.</span> <span class="j">arXiv.</span> 2024.</div></li>
+      <li data-tags=""><div><span class="a">Gheiji B, Moradi S, Vatanparast M, Shokrani S, Bagherzadeh MA, <b>Elyassirad D</b>, Akinmuleya OI, Goodarzi S, Heidari-Foroozan M, Moassefi M, Rudie JD.</span> <a class="t" href="https://www.ajnr.org/content/early/2026/04/24/ajnr.A9363.abstract" target="_blank" rel="noopener">NeuroAIHub: an AI-driven framework for automated curation and discovery of neuroradiology datasets.</a> <span class="j">AJNR Am J Neuroradiol.</span> 2026.</div></li>
+      <li data-tags=""><div><span class="a">Kamandi N, Mohammadzadeh S, Mirzai M, Ghasemi M, <b>Elyassirad D</b>, et al.</span> <span class="t">Artificial intelligence for rupture risk stratification of small unruptured intracranial aneurysms (≤7 mm): a systematic review and meta-analysis.</span> <span class="j">J Imaging Inform Med.</span> 2026.</div></li>
+      <li data-tags=""><div><span class="a">Ahmadzadeh AM, Ashoobi MA, Lomer NB, Vatanparast M, Gheiji B, <b>Elyassirad D</b>, Faghani S.</span> <span class="t">Radiomics and deep learning models for predicting glioma p53 status: a diagnostic accuracy systematic review and meta-analysis.</span> <span class="j">Clin Imaging.</span> 2026.</div></li>
+      <li data-tags=""><div><span class="a">Hasanpour M, <b>Elyassirad D</b>, Gheiji B, Vatanparast M, Keykhosravi E, Shafiei M, Daneshkhah S, Fayyazi A, Faghani S.</span> <span class="t">Predicting epidural hematoma expansion in traumatic brain injury: a machine learning approach.</span> <span class="j">Neuroradiol J.</span> 2025.</div></li>
+      <li data-tags=""><div><span class="a">Ahmadzadeh AM, Jafarnezhad A, <b>Elyassirad D</b>, Vatanparast M, Gheiji B, Faghani S.</span> <span class="t">Improving radiomics-based isocitrate dehydrogenase 1 prediction in glioma patients using semi-supervised machine learning models.</span> <span class="j">BMC Med Imaging.</span> 2025.</div></li>
+      <li data-tags=""><div><span class="a">Ahmadzadeh AM, Lomer NB, Ashoobi MA, <b>Elyassirad D</b>, et al.</span> <span class="t">Predicting 1p/19q codeletion status in glioma using MRI-derived radiomics: a systematic review and meta-analysis of diagnostic accuracy.</span> <span class="j">AJNR Am J Neuroradiol.</span> 2025.</div></li>
+      <li data-tags=""><div><span class="a">Ahmadzadeh AM, Broomand Lomer N, Ashoobi MA, <b>Elyassirad D</b>, Gheiji B, Vatanparast M, Rostami A, Abouei Mehrizi MA, Tabari A, Bathla G, Faghani S.</span> <span class="t">MRI-derived deep learning models for predicting 1p/19q codeletion status in glioma patients: a systematic review and meta-analysis of diagnostic test accuracy studies.</span> <span class="j">Neuroradiology.</span> 2025.</div></li>
+      <li data-tags=""><div><span class="a">Ahmadzadeh AM, Ashoobi MA, Broomand Lomer N, <b>Elyassirad D</b>, Gheiji B, Vatanparast M, Bathla G, Tu L.</span> <span class="t">Application of deep learning for predicting hematoma expansion in intracerebral hemorrhage using computed tomography scans: a systematic review and meta-analysis.</span> <span class="j">Radiol Med.</span> 2025.</div></li>
+      <li data-tags=""><div><span class="a">Rostami A, <b>Elyassirad D</b>, Vatanparast M, Mehrizi MA, Hasanpour M, Rezaee H, Haghir A, Keykhosravi E.</span> <span class="t">Functional outcome and mortality predictors in patients with cerebral ischemic infarction after decompressive craniectomy: cross-sectional study.</span> <span class="j">World Neurosurg.</span> 2024.</div></li>
+      <li data-tags=""><div><span class="a">Ghorbani M, Keykhosravi E, Vatanparast M, <b>Elyassirad D</b>, Kakhki FT, Gheiji B, Golchin N, Zamani Z, Lafta G, Hasanpour M.</span> <span class="t">Flow diverting stent monotherapy as the best choice in the treatment of intracranial blood blister-like aneurysms: a systematic review.</span> <span class="j">Neurosurg Rev.</span> 2024.</div></li>
+      <li data-tags=""><div><span class="a">Ghorbani M, Keykhosravi E, Vatanparast M, <b>Elyassirad D</b>, Golchin N, Mirsardoo H, Hasanpour M.</span> <span class="t">Traumatic middle meningeal artery aneurysm: a case report.</span> <span class="j">Neurochirurgie.</span> 2024.</div></li>
+      <li data-tags=""><div><span class="a">Hasanpour M, Golchin N, Mirsardoo H, Alagha A, <b>Elyassirad D</b>, Keykhosravi E.</span> <span class="t">Pseudoaneurysm formation after placement of a FRED flow diverter stent in a patient with iatrogenic ICA injury during transsphenoidal surgery: a case report.</span> <span class="j">Neurochirurgie.</span> 2024.</div></li>
+      <li data-tags=""><div><span class="a">Dashti S, Bolghanabadi N, Ghavami V, <b>Elyassirad D</b>, Bahri N, Kermani F, Fathi Najafi T.</span> <span class="t">The impact of COVID-19 on female sexual function: a systematic review and meta-analysis.</span> <span class="j">J Sex Marital Ther.</span> 2022.</div></li>
+    </ol>
+    <p style="margin-top:18px;" class="muted">Citations and full texts are on <a href="https://scholar.google.com/citations?user=RzDOvMwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+  </section>
+
+  <section id="talks">
+    <h2>Conference presentations</h2>
+    <dl class="dl">
+      <dt>SIIM 2026</dt>
+      <dd><strong>Oral, award winner.</strong> CONRep: Improving reliability of vision-language report generation via conformal prediction</dd>
+      <dt>SIIM 2026</dt>
+      <dd><strong>Poster.</strong> Uncertainty quantification for vision-language model classification in medical imaging</dd>
+      <dt>RSNA 2025</dt>
+      <dd><strong>Oral.</strong> NeuroAIHub: An AI-driven framework for automated discovery and retrieval of neuroradiology datasets</dd>
+      <dt>ASFNR 2025</dt>
+      <dd><strong>Oral, award winner.</strong> CONSeg: Voxelwise uncertainty quantification for glioma segmentation using conformal prediction</dd>
+      <dt>AIH 2024</dt>
+      <dd><strong>Oral.</strong> Improving IDH mutation prediction using conformal prediction</dd>
+      <dt>CARDIOHT&shy;MEDIC 2024</dt>
+      <dd><strong>Oral.</strong> Interpretable deep learning model for uncertainty-based left ventricle ejection fraction estimation in echocardiography</dd>
+      <dt>ASFNR 2024</dt>
+      <dd><strong>Poster.</strong> Machine learning and deep learning performance in predicting IDH mutation, 1p/19q co-deletion and MGMT promoter status among glioma patients using MRI</dd>
+      <dt>IMC 2024</dt>
+      <dd><strong>Oral.</strong> Predicting epidural hematoma expansion from brain CT<p>Annual Congress of the Iranian Medical Council</p></dd>
+    </dl>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching and leadership</h2>
+    <dl class="dl">
+      <dt>2025–now</dt>
+      <dd><strong>Founded and lead a research team</strong><p>The team has published 10+ Q1–Q2 studies in 2025–2026.</p></dd>
+      <dt>2025–2026</dt>
+      <dd><strong>Mentored 2 medical students</strong> in AI for medical imaging<p>Both have since published in top-tier journals.</p></dd>
+      <dt>2025–2026</dt>
+      <dd><strong>Mentored a medical intern</strong> on the MUMS-funded ChatGPT-4 vs UpToDate grant project<p>Her contribution became the basis of her MD thesis.</p></dd>
+      <dt>2025</dt>
+      <dd><strong>Ran a series of AI fundamentals workshops</strong> for medical sciences students</dd>
+      <dt>2019–2023</dt>
+      <dd><strong>Lecturer and mentor, Biology Olympiad preparation program</strong><p>100+ lectures on mathematical and informatics-based problem solving in biology to 500+ high school students across Iran; mentored 5 Olympiad candidates.</p></dd>
+    </dl>
   </section>
 
   <section id="education">
-    <div class="eyebrow">background</div>
-    <h2>🎓 Education &amp; Teaching</h2>
-
-    <div class="entry">
-      <div class="when">2026</div>
-      <div class="what"><strong>Doctor of Medicine (MD)</strong><div class="where">Mashhad University of Medical Sciences, Mashhad, Iran</div></div>
-    </div>
-    <div class="entry">
-      <div class="when">2025</div>
-      <div class="what"><strong>AI Fundamentals Workshop Instructor</strong><div class="where">Conducted a series of AI Fundamentals workshops for medical sciences students</div></div>
-    </div>
-    <div class="entry">
-      <div class="when">2019–2023</div>
-      <div class="what"><strong>Lecturer &amp; Mentor, Biology Olympiad Preparation</strong><div class="where">Delivered 100+ lectures on mathematical problem solving in biology to over 500 high school students across Iran; mentored students preparing for the Biology Olympiad</div></div>
-    </div>
-    <div class="entry">
-      <div class="when">ongoing</div>
-      <div class="what"><strong>Peer Reviewer</strong><div class="where">npj Precision Oncology · BMC Medical Imaging · Discover Oncology · Frontiers in Medicine · European Radiology</div></div>
-    </div>
+    <h2>Education</h2>
+    <dl class="dl">
+      <dt>2019–2026</dt>
+      <dd><strong>Doctor of Medicine (MD)</strong><p>Mashhad University of Medical Sciences, Mashhad, Iran</p></dd>
+      <dt>2013–2019</dt>
+      <dd><strong>National Organization for Development of Exceptional Talents (NODET/Sampad)</strong><p>Iran's selective national program for gifted students, entered through a competitive nationwide exam</p></dd>
+    </dl>
   </section>
 
   <section id="skills">
-    <div class="eyebrow">technical skills</div>
-    <h2>🛠️ Technical Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-block">
-        <h3>💻 Programming</h3>
-        <div class="tag-row">
-          <span class="tag">Python</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <h3>🧠 Libraries &amp; frameworks</h3>
-        <div class="tag-row">
-          <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Scikit-learn</span>
-          <span class="tag">Pandas</span><span class="tag">NumPy</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <h3>📐 ML / AI methods</h3>
-        <div class="tag-row">
-          <span class="tag">Deep Learning (CNNs)</span><span class="tag">LLM</span><span class="tag">VLM</span>
-          <span class="tag">Machine Learning</span><span class="tag">Conformal Prediction</span><span class="tag">Uncertainty Quantification</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <h3>🩻 Medical imaging</h3>
-        <div class="tag-row">
-          <span class="tag">MRI / CT Image Processing</span><span class="tag">Segmentation</span>
-          <span class="tag">Feature Extraction</span><span class="tag">Registration</span>
-        </div>
-      </div>
-      <div class="skill-block">
-        <h3>📊 Research methods</h3>
-        <div class="tag-row">
-          <span class="tag">Systematic Reviews</span><span class="tag">Network Meta-Analysis</span><span class="tag">Statistical Modeling</span>
-        </div>
-      </div>
-    </div>
+    <h2>Technical skills</h2>
+    <dl class="skills">
+      <dt>ML / AI methods</dt><dd>Conformal prediction, uncertainty quantification, deep learning (CNNs), LLMs, VLMs, classical ML</dd>
+      <dt>Medical imaging</dt><dd>MRI and CT image processing, segmentation, registration, feature extraction</dd>
+      <dt>Frameworks</dt><dd>PyTorch, TensorFlow, scikit-learn, pandas, NumPy</dd>
+      <dt>Programming</dt><dd>Python</dd>
+      <dt>Tools</dt><dd>Git, GitHub, Streamlit</dd>
+      <dt>Research</dt><dd>Study design and method planning, statistical modeling, systematic reviews and meta-analysis, scientific writing</dd>
+    </dl>
   </section>
 
   <section id="references">
-    <div class="eyebrow">references</div>
-    <h2>✉️ References</h2>
-
-    <div class="ref-card">
-      <div class="ref-name">Dr. Shahriar Faghani</div>
-      <div class="ref-role">Adjunct Assistant Professor, Department of Radiology, Mayo Clinic, MN, USA · Department of Radiology, University of Pennsylvania, Philadelphia, PA, USA</div>
-      <div class="ref-email">📧 <a href="mailto:Faghani.Shahriar@mayo.edu">Faghani.Shahriar@mayo.edu</a></div>
-    </div>
-    <div class="ref-card">
-      <div class="ref-name">Meysam Tavakoli</div>
-      <div class="ref-role">Assistant Professor, Department of Radiation Oncology, Emory University</div>
-      <div class="ref-email">📧 <a href="mailto:meysamtavakkoli@gmail.com">meysamtavakkoli@gmail.com</a></div>
-    </div>
-    <div class="ref-card">
-      <div class="ref-name">Dr. Ehsan Keykhosravi</div>
-      <div class="ref-role">Department of Neurosurgery, Faculty of Medicine, Mashhad University of Medical Sciences, Mashhad, Iran</div>
-      <div class="ref-email">📧 <a href="mailto:keykhosravie@mums.ac.ir">keykhosravie@mums.ac.ir</a></div>
+    <h2>References</h2>
+    <div class="refs">
+      <div class="ref">
+        <h3>Dr. Shahriar Faghani</h3>
+        <p>Adjunct Assistant Professor, Department of Radiology, Mayo Clinic, MN, USA; Department of Radiology, University of Pennsylvania, PA, USA</p>
+        <div class="ref-links">
+          <a href="mailto:Faghani.Shahriar@mayo.edu" title="Faghani.Shahriar@mayo.edu">Email</a>
+          <a href="https://www.linkedin.com/in/shahriar-faghani-7b468082/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=6HV5eJAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        </div>
+      </div>
+      <div class="ref">
+        <h3>Dr. Mana Moassefi</h3>
+        <p>Diagnostic Radiology Resident and Adjunct Assistant Professor, Department of Radiology, Mayo Clinic, Rochester, MN, USA</p>
+        <div class="ref-links">
+          <a href="mailto:Moassefi.Mana@mayo.edu" title="Moassefi.Mana@mayo.edu">Email</a>
+          <a href="https://www.linkedin.com/in/mana-moassefi-a6b589119/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=JunFf6YAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        </div>
+      </div>
+      <div class="ref">
+        <h3>Dr. Meysam Tavakoli</h3>
+        <p>Assistant Professor, Department of Radiation Oncology, Winship Cancer Institute, Emory University, Atlanta, GA, USA</p>
+        <div class="ref-links">
+          <a href="mailto:meysamtavakkoli@gmail.com" title="meysamtavakkoli@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/meysam-tavakoli-35751b199/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=2KruThAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        </div>
+      </div>
     </div>
   </section>
 
+  <footer>
+    Danial Elyassirad, MD. Mashhad, Iran. <a href="mailto:elyassirad1380@gmail.com">elyassirad1380@gmail.com</a>
+  </footer>
+
 </main>
+</div>
 
-<footer>
-  <div class="wrap">
-    🩺 Danial Elyassirad, MD &nbsp;·&nbsp;
-    📍 Mashhad, Iran &nbsp;·&nbsp;
-    📧 <a href="mailto:elyassirad1380@gmail.com">elyassirad1380@gmail.com</a>
-  </div>
-</footer>
+<script>
+/* ---- conformal prediction set demo (adaptive prediction sets, illustrative scores) ---- */
+(function(){
+  var classes = [
+    {name:"IDH-wildtype glioblastoma", p:0.52},
+    {name:"IDH-mutant astrocytoma",    p:0.31},
+    {name:"Oligodendroglioma",         p:0.12},
+    {name:"Other / non-glioma",        p:0.05}
+  ];
+  var rowsEl = document.getElementById("cpRows");
+  var slider = document.getElementById("cov");
+  var out = document.getElementById("covOut");
+  var result = document.getElementById("cpResult");
+  classes.forEach(function(c){
+    var row = document.createElement("div");
+    row.className = "cp-row";
+    row.innerHTML = '<span class="lab">'+c.name+'</span><span class="bar"><i style="width:'+(c.p*100)+'%"></i></span><span class="p">'+c.p.toFixed(2)+'</span>';
+    rowsEl.appendChild(row);
+    c.el = row;
+  });
+  function update(){
+    var target = slider.value/100, cum = 0, k = 0;
+    classes.forEach(function(c){
+      var include = cum < target;
+      if (include){ cum += c.p; k++; }
+      c.el.classList.toggle("in", include);
+    });
+    out.textContent = slider.value + "%";
+    var words = ["", "one label", "two labels", "three labels", "all four labels"];
+    var verdict = k === 1 ? "Confident enough for a single answer."
+                : k === 2 ? "The model can't separate two diagnoses at this level of certainty."
+                : "Too uncertain at this level, so the case is flagged for expert review.";
+    result.innerHTML = "<b>Prediction set: " + words[k] + ".</b> " + verdict;
+  }
+  slider.addEventListener("input", update);
+  update();
+})();
 
+/* ---- publication filter ---- */
+(function(){
+  var buttons = document.querySelectorAll(".pub-tools button");
+  var items = document.querySelectorAll("#pubList li");
+  buttons.forEach(function(b){
+    b.addEventListener("click", function(){
+      var f = b.getAttribute("data-filter");
+      buttons.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      items.forEach(function(li){
+        var tags = (li.getAttribute("data-tags") || "").split(" ");
+        li.hidden = !(f === "all" || tags.indexOf(f) !== -1);
+      });
+    });
+  });
+})();
+
+/* ---- active section in sidebar ---- */
+(function(){
+  var links = document.querySelectorAll("aside nav a");
+  if (!("IntersectionObserver" in window)) return;
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute("href").slice(1)] = a; });
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        links.forEach(function(a){ a.classList.remove("active"); });
+        if (map[e.target.id]) map[e.target.id].classList.add("active");
+      }
+    });
+  }, {rootMargin:"-30% 0px -65% 0px"});
+  document.querySelectorAll("main section").forEach(function(s){ obs.observe(s); });
+})();
+
+/* ---- light / dark toggle ---- */
+(function(){
+  var btn = document.getElementById("themeToggle");
+  var root = document.documentElement;
+  function isDark(){
+    var t = root.getAttribute("data-theme");
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label(){ btn.textContent = isDark() ? "Switch to light" : "Switch to dark"; }
+  try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch(e){}
+  label();
+  btn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch(e){}
+    label();
+  });
+})();
+</script>
 </body>
 </html>
